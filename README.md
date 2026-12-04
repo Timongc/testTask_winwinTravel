@@ -1,5 +1,19 @@
 # Run
 
+step-by-step:
+1) clone repo 
+```bash
+git clone https://github.com/Timongc/testTask_winwinTravel
+```
+2) open powershell on the project folder
+```bash
+cd testTask_winwinTravel
+```
+3) start all services with docker command
+```bash
+docker compose up --build -d
+```
+
 Start all services:
 
 ```bash
