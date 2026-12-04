@@ -12,4 +12,9 @@ public class HealthController {
     public String health() {
         return "auth-api is running";
     }
+
+    @GetMapping("/protected")
+    public String protectedEndpoint() {
+        return "jwt token authentication works";
+    }
 }
