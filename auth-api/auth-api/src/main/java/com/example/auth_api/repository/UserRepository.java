@@ -1,4 +1,4 @@
-package com.example.auth_api;
+package com.example.auth_api.repository;
 
 import com.example.auth_api.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;

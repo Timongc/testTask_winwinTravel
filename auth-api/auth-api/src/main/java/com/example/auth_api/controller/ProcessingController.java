@@ -25,7 +25,9 @@ public class ProcessingController {
             @Valid @RequestBody ProcessingRequest request,
             Authentication authentication
             ) {
-        String result = processingService.process(request.text());
+        String result = processingService.process(
+                request.text(),
+                authentication.getName());
 
         return new ProcessingResponse(result);
     }

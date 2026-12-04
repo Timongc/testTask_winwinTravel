@@ -1,6 +1,6 @@
 package com.example.auth_api.service;
 
-import com.example.auth_api.UserRepository;
+import com.example.auth_api.repository.UserRepository;
 import com.example.auth_api.dto.LoginRequest;
 import com.example.auth_api.dto.RegisterRequest;
 import com.example.auth_api.entity.User;
