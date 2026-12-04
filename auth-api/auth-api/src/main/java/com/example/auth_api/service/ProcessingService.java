@@ -1,10 +1,13 @@
 package com.example.auth_api.service;
 
 import com.example.auth_api.client.DataApiClient;
+import com.example.auth_api.dto.ProcessingLogResponse;
 import com.example.auth_api.entity.ProcessingLog;
 import com.example.auth_api.repository.ProcessingLogRepository;
 import com.example.auth_api.repository.UserRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ProcessingService {
@@ -37,5 +40,22 @@ public class ProcessingService {
         processingLogRepository.save(log);
 
         return result;
+    }
+
+    public List<ProcessingLogResponse> getHistory(String email) {
+
+        var user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+
+        return processingLogRepository
+                .findAllByUserIdOrderByCreatedAtDesc(user.getId())
+                .stream()
+                .map(log -> new ProcessingLogResponse(
+                        log.getId(),
+                        log.getInputText(),
+                        log.getOutputText(),
+                        log.getCreatedAt()
+                ))
+                .toList();
     }
 }

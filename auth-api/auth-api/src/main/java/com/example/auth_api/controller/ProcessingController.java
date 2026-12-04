@@ -1,14 +1,14 @@
 package com.example.auth_api.controller;
 
+import com.example.auth_api.dto.ProcessingLogResponse;
 import com.example.auth_api.dto.ProcessingRequest;
 import com.example.auth_api.dto.ProcessingResponse;
 import com.example.auth_api.service.ProcessingService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -30,5 +30,12 @@ public class ProcessingController {
                 authentication.getName());
 
         return new ProcessingResponse(result);
+    }
+
+    @GetMapping("/process/history")
+    public List<ProcessingLogResponse> getHistory(Authentication authentication) {
+        System.out.println("HISTORY ENDPOINT REACHED: " + authentication.getName());
+
+        return processingService.getHistory(authentication.getName());
     }
 }
