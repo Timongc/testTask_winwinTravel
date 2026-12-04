@@ -39,6 +39,3 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
-
-# External services
-postman/*

@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: winwt-postgres
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d auth_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  auth-api:
+    build:
+      context: ./auth-api/auth-api
+    container_name: auth-api
+    ports:
+      - "8080:8080"
+    environment:
+      POSTGRES_URL: jdbc:postgresql://postgres:5432/auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      JWT_SECRET: 0x1x2x3x4x5x6x7x8x9x8x7x6x5x4x3x2x1x0
+      INTERNAL_TOKEN: example-internal-token-0
+      DATA_API_URL: http://data-api:8081
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  data-api:
+    build:
+      context: ./data-api/data-api
+    container_name: data-api
+    ports:
+      - "8081:8081"
+    environment:
+      INTERNAL_TOKEN: example-internal-token-0
+
+volumes:
+  postgres_data:
